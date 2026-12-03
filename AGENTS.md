@@ -345,4 +345,4 @@ stability → security → functional correctness → performance → quality �
 Raise the project each cycle without sacrificing what already works, and without trading stability for volume of change.
 
 ---
-*Last reviewed and confirmed in repository: 2026-12-03 00:30 +04 (cycle: local verification of Core Pro. 32 tests passed, 99% coverage on mfr_core_pro.py, mypy --strict clean. Added stdin-path regression. Version 2.2.5+pro aligned. No open P0/P1. Constitution consistent across public surface.)*
+*Last reviewed and confirmed in repository: 2026-12-03 17:40 +04 (cycle: local Core Pro verification 34 tests / 99% cov / mypy clean. STATUS.md synced to 2.2.7+pro. Constitution consistent on public surface. No P0/P1. File saved on GitHub.)*
