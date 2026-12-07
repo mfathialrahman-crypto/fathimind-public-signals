@@ -19,7 +19,7 @@ This repository exists so the outside world can see that the system is alive, he
 | **MFR-Cognition Status** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
 | **Typical Confidence** | ≥ 0.85 |
 | **SovereignEvolution** | Active · v1.44 · daily actions SHA-pinned |
-| **Public Core Pro** | v2.2.13+pro · zero-dependency MIT · CI green · 36/36 pytest · 99% coverage · mypy --strict clean · Production Decision Layer (expected_utility, risk_adjusted_confidence, ranked_actions) · pure-Python report validator · version alignment · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation · validation-failure branch coverage |
+| **Public Core Pro** | v2.2.14+pro · zero-dependency MIT · CI green · 37/37 pytest · 99% coverage · mypy --strict clean · Production Decision Layer (expected_utility, risk_adjusted_confidence, ranked_actions) · pure-Python report validator · version alignment · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation · validation-failure branch coverage |
 
 ---
 
