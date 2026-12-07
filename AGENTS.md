@@ -345,4 +345,4 @@ stability → security → functional correctness → performance → quality �
 Raise the project each cycle without sacrificing what already works, and without trading stability for volume of change.
 
 ---
-*Last reviewed and confirmed in repository: 2026-12-07 21:25 +04 (cycle: full local verification of Core Pro 2.2.14+pro. pytest 37/37 passed, 99% coverage, mypy --strict clean. Public surface aligned. No P0/P1. Stability preserved. AGENTS.md constitution refreshed.)*
+*Last reviewed and confirmed in repository: 2026-12-08 01:16 +04 (cycle: fixed failing public-signals CI by aligning version check and STATUS/README to verified Core Pro 2.2.15+pro with evidence_summary. Changes committed and pushed. Stability preserved.)*
