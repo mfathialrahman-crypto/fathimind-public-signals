@@ -30,8 +30,9 @@ jobs:
 
       - name: Check STATUS has current version reference
         run: |
-          if ! grep -q "2.1.80+pro" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version 2.1.80+pro"
+          expected_version="2.2.12+pro"
+          if ! grep -Fq "$expected_version" STATUS.md; then
+            echo "ERROR: STATUS.md missing current Core Pro version $expected_version"
             exit 1
           fi
-          echo "STATUS version reference OK."
+          echo "STATUS version reference OK: $expected_version"
