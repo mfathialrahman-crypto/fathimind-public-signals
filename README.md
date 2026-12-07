@@ -7,44 +7,48 @@
 
 **Transparent, non-secret signals from the FathiMind cognitive operating system.**
 
-This repository exists so the outside world can see that the system is alive, healthy, and evolving — without exposing private engines or host details.
+This repository exists so the outside world can see high-level system health and verified project versions without exposing private engines, host details, internal decision traces, or secrets.
 
 ---
 
-## Current Snapshot (2026-12-05)
+## Current Snapshot (2026-12-07)
 
 | Signal | Value |
 |--------|-------|
 | **HelixMind** | Operational (v1.2) |
-| **MFR-Cognition Status** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
-| **Typical Confidence** | ≥ 0.85 |
-| **SovereignEvolution** | Active · v1.44 · daily actions SHA-pinned |
-| **Public Core Pro** | v2.2.10+pro · zero-dependency MIT · CI green · 36/36 pytest · 99% coverage · mypy --strict clean · Production Decision Layer (expected_utility, risk_adjusted_confidence, ranked_actions) · pure-Python report validator · version alignment · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation · validation-failure branch coverage |
+| **MFR-Cognition** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
+| **AetherMind** | Operational — cycle actions SHA-pinned |
+| **SovereignEvolution** | Active (v1.44) — daily actions SHA-pinned |
+| **Public Core Pro** | v2.2.12+pro · zero-dependency MIT · 36 tests passed · ~99% core-module coverage · mypy --strict clean · Production Decision Layer |
+| **Shared contracts** | RFC-0001 schemas documented in the public handbook |
+
+Core Pro version sources are aligned across `version.py`, `pyproject.toml`, and this public status snapshot. The production decision layer exposes expected utility, risk-adjusted confidence, ranked actions, and a recommended action. The pure-Python report validator and CLI validation paths are covered by the project test suite.
 
 ---
 
 ## What is published here
 
 - High-level health and status only
-- Version and generation markers
+- Public component versions and generation markers
 - Links to the public MIT component and the handbook
-- No host metrics, no paths, no secrets, no internal decision payloads
+- No host metrics, private paths, secrets, internal decision payloads, or private decision traces
 
----
+## Verification boundaries
+
+- Test and coverage statements refer to the recorded local verification for Core Pro on 2026-12-07; they are not a claim that every private repository's GitHub Actions workflows are green.
+- Private-engine health is reported at the high level only; no numeric HelixMind score is claimed.
+- Scheduled-job execution is not claimed unless supported by an observed run.
+- Performance claims are limited to measured evidence.
 
 ## Philosophy
 
 Stars measure bookmarks.  
 **Traces measure whether a system worked this morning.**
 
-FathiMind produces structured decisions with evidence, confidence, and audit trails. This repository is the public window onto that reality.
-
----
+FathiMind produces structured decisions with evidence, confidence, and audit trails. This repository is the public window onto that reality, with sensitive traces kept private.
 
 ## Related
 
 - [FathiMind HQ (handbook)](https://github.com/mfathialrahman-crypto/FathiMind)
 - [MFR Adaptive Intelligence Core Pro (MIT)](https://github.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro)
 - [Profile](https://github.com/mfathialrahman-crypto)
-
----
