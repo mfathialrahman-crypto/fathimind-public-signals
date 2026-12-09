@@ -28,10 +28,21 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS has current version reference
+      - name: Fetch canonical Core Pro version and validate
         run: |
-          if ! grep -q "2.2.15+pro" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version 2.2.15+pro"
+          echo "Fetching canonical version from Core Pro main..."
+          CANONICAL=$(curl -fsSL "https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/version.py" | grep -oP 'VERSION = "\K[^"]+' || echo "")
+          if [ -z "$CANONICAL" ]; then
+            echo "ERROR: failed to fetch canonical version"
             exit 1
           fi
-          echo "STATUS version reference OK."
+          echo "Canonical Core Pro version: $CANONICAL"
+          if ! grep -q "$CANONICAL" STATUS.md; then
+            echo "ERROR: STATUS.md missing current Core Pro version $CANONICAL"
+            exit 1
+          fi
+          if ! grep -q "$CANONICAL" README.md; then
+            echo "ERROR: README.md missing current Core Pro version $CANONICAL"
+            exit 1
+          fi
+          echo "Version references OK."
