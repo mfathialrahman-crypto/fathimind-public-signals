@@ -11,15 +11,14 @@ This repository exists so the outside world can see that the system is alive, he
 
 ---
 
-## Current Snapshot (2026-12-08)
+## Current Snapshot (2026-12-09)
 
 | Signal | Value |
 |--------|-------|
 | **HelixMind** | Operational (v1.2) |
 | **MFR-Cognition Status** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
-| **Typical Confidence** | ≥ 0.85 |
 | **SovereignEvolution** | Active · v1.44 · daily actions SHA-pinned |
-| **Public Core Pro** | v2.2.15+pro · zero-dependency MIT · CI green · 38/38 pytest · 99% coverage · mypy --strict clean · Production Decision Layer + evidence_summary transparency · pure-Python report validator · version alignment · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation · validation-failure branch coverage |
+| **Public Core Pro** | v2.2.17+pro · zero-dependency MIT · main Actions currently blocked at pytest collection (`Evidence` import missing); mypy --strict and version-consistency pass. PR #14 has a green Actions run: 39/39 tests on Python 3.10–3.13, 96.75% coverage, CLI checks, demo, strict type-check, and version consistency. The repair is not merged; current main remains blocked. |
 
 ---
 
