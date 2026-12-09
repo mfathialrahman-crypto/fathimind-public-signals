@@ -1,18 +1,18 @@
 # Live Status
 
-**Last public update:** 2026-12-07
+**Last public update:** 2026-12-09
 
 ```
 HelixMind            : Operational (v1.2)
 MFR-Cognition        : STABLE  v4.2.257  — expanded host metrics, hardened redaction
 AetherMind           : Operational — cycle actions SHA-pinned
 SovereignEvolution   : Active (v1.44) — daily actions SHA-pinned
-Public Core Pro      : 2.2.12+pro (MIT, zero dependency) — Production Decision Layer (expected_utility, risk_adjusted_confidence, ranked_actions, recommended_action), CI green, mypy --strict clean, 36 tests passed, 99% coverage on core module
+Public Core Pro      : 2.2.17+pro (MIT, zero dependency) — main CI BLOCKED at test collection: ImportError cannot import name Evidence; mypy --strict and version-consistency pass. PR #14 restores the missing implementation; its tests and CLI checks pass but its demo step fails on empty stdin.
 Shared contracts     : RFC-0001 schemas (public handbook)
 ```
 
 Verified signals (evidence-based):
-- Public Core: `VERSION = "2.2.12+pro"` on repository main (product constant in version.py). Version sources aligned (version.py + pyproject.toml + README badge). Production Decision Layer fields present and schema-validated, including recommended_action on all paths. Pure-Python report validator present. Zero-dependency MIT package. README version badge and text aligned. AGENTS.md review footer refreshed. from_json preserves optional created_at and record_id for replayable trails; stricter ISO 8601 validation for created_at. CLI: `--demo` flag; positional file path works; `--validate` covers demo and JSON paths. Fingerprint type-guard regression present. Coverage gate ≥85% enforced in CI (actual ~99%). 36 tests passed on local verification 2026-12-07 (pytest, Python 3.10). mypy --strict clean.
+- Public Core main commit `25b3ca38f39aa2884a54ce02dd8c4cad4252a769`: `version.py`, `pyproject.toml`, and README declare `2.2.17+pro`. Latest main Actions run [#48313736706](https://github.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/actions/runs/48313736706) fails during pytest collection because `Evidence` cannot be imported from `mfr_core_pro.py`; type-check and version-consistency jobs pass. Open [PR #14](https://github.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/pull/14) adds the missing implementation: unit tests and CLI checks pass in observed jobs, but the demo step fails because the workflow calls `python mfr_core_pro.py` with empty stdin instead of invoking `--demo`. Do not claim Core CI green or treat earlier 39-test/99%-coverage evidence as verification of current main.
 - AGENTS.md present with long-horizon section and current review footer across HQ, Core-Pro, and public-signals.
 - Private engines: versions aligned per FathiMind handbook (Helix v1.2, Cognition v4.2.257, Aether v1.3, Evolution v1.44). Local suites verified in prior cycles. GitHub Actions on private repos may be affected by account billing limits; local verification does not replace CI.
 - Decision traces remain private; only redacted status is published here.
