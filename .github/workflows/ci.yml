@@ -34,10 +34,11 @@ jobs:
         run: |
           python - <<'PY'
           import re
+          import os
           from pathlib import Path
           from urllib.request import urlopen
 
-          with urlopen("$CORE_VERSION_URL", timeout=20) as response:
+          with urlopen(os.environ["CORE_VERSION_URL"], timeout=20) as response:
               source = response.read().decode("utf-8")
 
           core_match = re.search(r'(?m)^VERSION\s*=\s*"([^"]+)"\s*$', source)
