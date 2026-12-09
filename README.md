@@ -11,7 +11,7 @@ This repository exists so the outside world can see that the system is alive, he
 
 ---
 
-## Current Snapshot (2026-12-08)
+## Current Snapshot (2026-12-09)
 
 | Signal | Value |
 |--------|-------|
@@ -19,7 +19,7 @@ This repository exists so the outside world can see that the system is alive, he
 | **MFR-Cognition Status** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
 | **Typical Confidence** | ≥ 0.85 |
 | **SovereignEvolution** | Active · v1.44 · daily actions SHA-pinned |
-| **Public Core Pro** | v2.2.15+pro · zero-dependency MIT · CI green · 38/38 pytest · 99% coverage · mypy --strict clean · Production Decision Layer + evidence_summary transparency · pure-Python report validator · version alignment · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation · validation-failure branch coverage |
+| **Public Core Pro** | v2.2.17+pro · zero-dependency MIT · main Actions currently blocked at pytest collection (`Evidence` import missing); mypy --strict and version-consistency pass. PR #14 restores implementation; tests/CLI checks pass but demo step has an empty-stdin invocation defect. No current-main test-count or coverage claim. |
 
 ---
 
