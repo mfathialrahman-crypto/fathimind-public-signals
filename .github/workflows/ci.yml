@@ -32,23 +32,38 @@ jobs:
         env:
           CORE_VERSION_URL: https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/version.py
         run: |
-          set -euo pipefail
-          version_source="$(curl --fail --silent --show-error --location --max-time 20 "$CORE_VERSION_URL")"
-          core_version="$(printf '%s\\n' "$version_source" | grep -oE 'VERSION = "[^"]+"' | head -n 1 | cut -d '"' -f2)"
-          if [[ -z "$core_version" ]]; then
-            echo "ERROR: Could not parse canonical Core Pro VERSION"
-            exit 1
-          fi
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          from urllib.request import urlopen
 
-          status_version="$(grep -oE '^Public Core Pro[[:space:]]*:[[:space:]]*[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' STATUS.md | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' | head -n 1)"
-          readme_version="$(grep -oE 'v[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' README.md | head -n 1 | cut -c2-)"
+          with urlopen("$CORE_VERSION_URL", timeout=20) as response:
+              source = response.read().decode("utf-8")
 
-          if [[ "$status_version" != "$core_version" ]]; then
-            echo "ERROR: STATUS.md reports '$status_version'; canonical Core Pro is '$core_version'"
-            exit 1
-          fi
-          if [[ "$readme_version" != "$core_version" ]]; then
-            echo "ERROR: README.md reports '$readme_version'; canonical Core Pro is '$core_version'"
-            exit 1
-          fi
-          echo "Public version claims match canonical Core Pro $core_version."
+          core_match = re.search(r'(?m)^VERSION\s*=\s*"([^"]+)"\s*$', source)
+          status_match = re.search(
+              r'(?m)^Public Core Pro\s*:\s*([^\s]+)',
+              Path("STATUS.md").read_text(encoding="utf-8"),
+          )
+          readme_match = re.search(
+              r'v(\d+\.\d+\.\d+\+pro)',
+              Path("README.md").read_text(encoding="utf-8"),
+          )
+
+          if not core_match:
+              raise SystemExit("ERROR: cannot parse canonical Core Pro VERSION")
+          if not status_match:
+              raise SystemExit("ERROR: cannot parse Public Core Pro version in STATUS.md")
+          if not readme_match:
+              raise SystemExit("ERROR: cannot parse Core Pro version badge in README.md")
+
+          canonical = core_match.group(1)
+          status_version = status_match.group(1)
+          readme_version = readme_match.group(1)
+          if status_version != canonical or readme_version != canonical:
+              raise SystemExit(
+                  f"ERROR: canonical={canonical}; STATUS.md={status_version}; "
+                  f"README.md={readme_version}"
+              )
+          print(f"Public version claims match canonical Core Pro {canonical}.")
+          PY
