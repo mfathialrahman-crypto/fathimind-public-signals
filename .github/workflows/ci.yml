@@ -28,11 +28,27 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS has current version reference
+      - name: Check public version claims against canonical Core Pro
+        env:
+          CORE_VERSION_URL: https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/version.py
         run: |
-          expected_version="2.2.12+pro"
-          if ! grep -Fq "$expected_version" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version $expected_version"
+          set -euo pipefail
+          version_source="$(curl --fail --silent --show-error --location --max-time 20 "$CORE_VERSION_URL")"
+          core_version="$(printf '%s\\n' "$version_source" | sed -nE 's/^VERSION = "([^"]+)"$/\\1/p' | head -n 1)"
+          if [[ -z "$core_version" ]]; then
+            echo "ERROR: Could not parse canonical Core Pro VERSION"
             exit 1
           fi
-          echo "STATUS version reference OK: $expected_version"
+
+          status_version="$(sed -nE 's/^Public Core Pro[[:space:]]*:[[:space:]]*([^[:space:]]+).*/\\1/p' STATUS.md)"
+          readme_version="$(grep -oE 'v[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' README.md | head -n 1 | sed 's/^v//')"
+
+          if [[ "$status_version" != "$core_version" ]]; then
+            echo "ERROR: STATUS.md reports '$status_version'; canonical Core Pro is '$core_version'"
+            exit 1
+          fi
+          if [[ "$readme_version" != "$core_version" ]]; then
+            echo "ERROR: README.md reports '$readme_version'; canonical Core Pro is '$core_version'"
+            exit 1
+          fi
+          echo "Public version claims match canonical Core Pro $core_version."
