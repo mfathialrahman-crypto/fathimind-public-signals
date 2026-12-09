@@ -11,7 +11,7 @@ This repository exists so the outside world can see high-level system health and
 
 ---
 
-## Current Snapshot (2026-12-07)
+## Current Snapshot (2026-12-09)
 
 | Signal | Value |
 |--------|-------|
@@ -19,7 +19,7 @@ This repository exists so the outside world can see high-level system health and
 | **MFR-Cognition** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
 | **AetherMind** | Operational — cycle actions SHA-pinned |
 | **SovereignEvolution** | Active (v1.44) — daily actions SHA-pinned |
-| **Public Core Pro** | v2.2.12+pro · zero-dependency MIT · 36 tests passed · ~99% core-module coverage · mypy --strict clean · Production Decision Layer |
+| **Public Core Pro** | v2.2.17+pro · zero-dependency MIT · main CI currently blocked at pytest collection (`Evidence` import missing); mypy --strict and version-consistency pass. PR #14 restores implementation; tests/CLI checks pass but demo step has an empty-stdin invocation defect. No current-main test-count or coverage claim. |
 | **Shared contracts** | RFC-0001 schemas documented in the public handbook |
 
 Core Pro version sources are aligned across `version.py`, `pyproject.toml`, and this public status snapshot. The production decision layer exposes expected utility, risk-adjusted confidence, ranked actions, and a recommended action. The pure-Python report validator and CLI validation paths are covered by the project test suite.
