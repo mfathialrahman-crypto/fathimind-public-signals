@@ -7,7 +7,7 @@ HelixMind            : Operational (v1.2)
 MFR-Cognition        : STABLE  v4.2.257  — expanded host metrics, hardened redaction
 AetherMind           : Operational — cycle actions SHA-pinned
 SovereignEvolution   : Active (v1.44) — daily actions SHA-pinned
-Public Core Pro      : 2.2.17+pro (MIT, zero dependency) — main CI BLOCKED at test collection: ImportError cannot import name Evidence; mypy --strict and version-consistency pass. PR #14 restores the missing implementation; its tests and CLI checks pass but the demo workflow step currently fails on empty stdin.
+Public Core Pro      : 2.2.17+pro (MIT, zero dependency) — current main CI is blocked at test collection: ImportError cannot import name Evidence. Repair PR #14 passes its full Actions matrix (39 tests per Python 3.10–3.13, 96.75% coverage, CLI, demo, strict type-check, version consistency) but remains unmerged.
 Shared contracts     : RFC-0001 schemas (public handbook)
 ```
 
