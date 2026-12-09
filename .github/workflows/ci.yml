@@ -34,14 +34,14 @@ jobs:
         run: |
           set -euo pipefail
           version_source="$(curl --fail --silent --show-error --location --max-time 20 "$CORE_VERSION_URL")"
-          core_version="$(printf '%s\\n' "$version_source" | sed -nE 's/^VERSION = "([^"]+)"$/\\1/p' | head -n 1)"
+          core_version="$(printf '%s\\n' "$version_source" | grep -oE 'VERSION = "[^"]+"' | head -n 1 | cut -d '"' -f2)"
           if [[ -z "$core_version" ]]; then
             echo "ERROR: Could not parse canonical Core Pro VERSION"
             exit 1
           fi
 
-          status_version="$(sed -nE 's/^Public Core Pro[[:space:]]*:[[:space:]]*([^[:space:]]+).*/\\1/p' STATUS.md)"
-          readme_version="$(grep -oE 'v[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' README.md | head -n 1 | sed 's/^v//')"
+          status_version="$(grep -oE '^Public Core Pro[[:space:]]*:[[:space:]]*[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' STATUS.md | grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' | head -n 1)"
+          readme_version="$(grep -oE 'v[0-9]+\\.[0-9]+\\.[0-9]+\\+pro' README.md | head -n 1 | cut -c2-)"
 
           if [[ "$status_version" != "$core_version" ]]; then
             echo "ERROR: STATUS.md reports '$status_version'; canonical Core Pro is '$core_version'"
