@@ -41,8 +41,28 @@ jobs:
           with urlopen(os.environ["CORE_VERSION_URL"], timeout=20) as response:
               source = response.read().decode("utf-8")
 
-          core_match = re.search(r'(?m)^VERSION\s*=\s*"([^"]+)"\s*
-, source)
+          core_version_line = next((line for line in source.splitlines() if line.strip().startswith("VERSION")), "")
+          core_parts = core_version_line.split('"')
+          canonical = core_parts[1] if len(core_parts) >= 3 else ""
+          status_text = Path("STATUS.md").read_text(encoding="utf-8")
+          status_line = next((line for line in status_text.splitlines() if line.startswith("Public Core Pro")), "")
+          status_version = status_line.split(":", 1)[1].strip().split()[0] if ":" in status_line else ""
+          readme_text = Path("README.md").read_text(encoding="utf-8")
+          readme_match = re.search(r'v(\d+\.\d+\.\d+\+pro)', readme_text)
+          readme_version = readme_match.group(1) if readme_match else ""
+
+          if not canonical:
+              raise SystemExit("ERROR: cannot parse canonical Core Pro VERSION")
+          if not status_version:
+              raise SystemExit("ERROR: cannot parse Public Core Pro version in STATUS.md")
+          if not readme_version:
+              raise SystemExit("ERROR: cannot parse Core Pro version in README.md")
+
+          if status_version != canonical or readme_version != canonical:
+              raise SystemExit(
+                  f"ERROR: canonical={canonical}; STATUS.md={status_version}; README.md={readme_version}"
+              )
+          print(f"Public version claims match canonical Core Pro {canonical}.")
           status_match = re.search(
               r'(?m)^Public Core Pro\s*:\s*([^\s]+)',
               Path("STATUS.md").read_text(encoding="utf-8"),
