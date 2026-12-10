@@ -28,10 +28,40 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS has current version reference
+      - name: Check public version claims against canonical Core Pro
+        env:
+          CORE_VERSION_URL: https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/version.py
         run: |
-          if ! grep -q "2.2.18+pro" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version 2.2.18+pro"
-            exit 1
-          fi
-          echo "STATUS version reference OK."
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          with urlopen(os.environ["CORE_VERSION_URL"], timeout=20) as response:
+              source = response.read().decode("utf-8")
+
+          version_line = next((line for line in source.splitlines() if line.strip().startswith("VERSION")), "")
+          version_parts = version_line.split('"')
+          canonical = version_parts[1] if len(version_parts) >= 3 else ""
+
+          status_text = Path("STATUS.md").read_text(encoding="utf-8")
+          status_line = next((line for line in status_text.splitlines() if line.startswith("Public Core Pro")), "")
+          status_version = status_line.split(":", 1)[1].strip().split()[0] if ":" in status_line else ""
+
+          readme_text = Path("README.md").read_text(encoding="utf-8")
+          readme_match = re.search(r'v(\d+\.\d+\.\d+\+pro)', readme_text)
+          readme_version = readme_match.group(1) if readme_match else ""
+
+          if not canonical:
+              raise SystemExit("ERROR: cannot parse canonical Core Pro VERSION")
+          if not status_version:
+              raise SystemExit("ERROR: cannot parse Public Core Pro version in STATUS.md")
+          if not readme_version:
+              raise SystemExit("ERROR: cannot parse Core Pro version in README.md")
+          if status_version != canonical or readme_version != canonical:
+              raise SystemExit(
+                  f"ERROR: canonical={canonical}; STATUS.md={status_version}; README.md={readme_version}"
+              )
+          print(f"Public version claims match canonical Core Pro {canonical}.")
+          PY
