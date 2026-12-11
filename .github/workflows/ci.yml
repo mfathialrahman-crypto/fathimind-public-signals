@@ -28,10 +28,15 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS has current version reference
+      - name: Check STATUS and README version alignment
         run: |
-          if ! grep -q "2.2.18+pro" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version 2.2.18+pro"
+          CURRENT="2.2.18+pro"
+          if ! grep -q "$CURRENT" STATUS.md; then
+            echo "ERROR: STATUS.md missing current Core Pro version $CURRENT"
             exit 1
           fi
-          echo "STATUS version reference OK."
+          if ! grep -q "$CURRENT" README.md; then
+            echo "ERROR: README.md missing current Core Pro version $CURRENT"
+            exit 1
+          fi
+          echo "STATUS and README version references OK ($CURRENT)."
