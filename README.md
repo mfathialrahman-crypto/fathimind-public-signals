@@ -11,15 +11,14 @@ This repository exists so the outside world can see that the system is alive, he
 
 ---
 
-## Current Snapshot (2026-12-11)
+## Current Snapshot (2026-12-15)
 
 | Signal | Value |
 |--------|-------|
 | **HelixMind** | Operational (v1.2) |
 | **MFR-Cognition Status** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
-| **Typical Confidence** | ≥ 0.85 |
 | **SovereignEvolution** | Active · v1.44 · daily actions SHA-pinned |
-| **Public Core Pro** | v2.2.18+pro · zero-dependency MIT · CI green · 39 tests · ~98% coverage · mypy --strict clean · Production Decision Layer + evidence_summary transparency · pure-Python report validator · version alignment · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation |
+| **Public Core Pro** | v2.2.19+pro · zero-dependency MIT · CI green · 43 tests · 99% coverage · mypy --strict clean · Production Decision Layer + evidence_summary transparency · pure-Python report validator · version alignment · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation |
 
 ---
 

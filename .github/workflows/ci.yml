@@ -28,15 +28,23 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS and README version alignment
+      - name: Check STATUS and README version alignment against canonical Core Pro
         run: |
-          CURRENT="2.2.18+pro"
-          if ! grep -q "$CURRENT" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version $CURRENT"
+          set -euo pipefail
+          CANONICAL_URL="https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/version.py"
+          echo "Fetching canonical version from $CANONICAL_URL"
+          CANONICAL=$(curl -fsSL --max-time 15 "$CANONICAL_URL" | python3 -c "import sys,re; m=re.search(r'VERSION\s*=\s*[\"\\']([^\"\\']+)[\"\\']', sys.stdin.read()); print(m.group(1) if m else '')")
+          if [ -z "$CANONICAL" ]; then
+            echo "ERROR: Failed to extract VERSION from Core Pro version.py"
             exit 1
           fi
-          if ! grep -q "$CURRENT" README.md; then
-            echo "ERROR: README.md missing current Core Pro version $CURRENT"
+          echo "Canonical Core Pro version: $CANONICAL"
+          if ! grep -qF "$CANONICAL" STATUS.md; then
+            echo "ERROR: STATUS.md missing current Core Pro version $CANONICAL"
             exit 1
           fi
-          echo "STATUS and README version references OK ($CURRENT)."
+          if ! grep -qF "$CANONICAL" README.md; then
+            echo "ERROR: README.md missing current Core Pro version $CANONICAL"
+            exit 1
+          fi
+          echo "STATUS and README version references OK ($CANONICAL)."
