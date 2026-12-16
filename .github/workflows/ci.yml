@@ -28,15 +28,22 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS and README version alignment
+      - name: Check STATUS and README against canonical Core version
+        env:
+          CORE_REPOSITORY: https://github.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro.git
         run: |
-          CURRENT="2.2.18+pro"
-          if ! grep -q "$CURRENT" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version $CURRENT"
-            exit 1
-          fi
-          if ! grep -q "$CURRENT" README.md; then
-            echo "ERROR: README.md missing current Core Pro version $CURRENT"
-            exit 1
-          fi
-          echo "STATUS and README version references OK ($CURRENT)."
+          set -euo pipefail
+          CORE_DIR="$RUNNER_TEMP/core-pro-version-source"
+          git clone --quiet --depth 1 "$CORE_REPOSITORY" "$CORE_DIR"
+          CURRENT="$(python - "$CORE_DIR/version.py" <<'PY'
+          import pathlib, re, sys
+          source = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+          match = re.search(r'^VERSION\s*=\s*["\']([^"\']+)["\']\s*$', source, re.MULTILINE)
+          if not match:
+              raise SystemExit("ERROR: canonical version.py has no simple VERSION assignment")
+          print(match.group(1))
+          PY
+          )"
+          grep -Fq -- "$CURRENT" STATUS.md || { echo "ERROR: STATUS.md missing canonical Core Pro version $CURRENT"; exit 1; }
+          grep -Fq -- "$CURRENT" README.md || { echo "ERROR: README.md missing canonical Core Pro version $CURRENT"; exit 1; }
+          echo "STATUS and README align with canonical Core Pro version ($CURRENT)."
