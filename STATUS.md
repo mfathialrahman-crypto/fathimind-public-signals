@@ -1,6 +1,6 @@
 # Live Status
 
-**Last public update:** 2026-12-14
+**Last public update:** 2026-12-16
 
 ```
 HelixMind            : Operational (v1.2)
@@ -12,7 +12,7 @@ Shared contracts     : RFC-0001 schemas (public handbook)
 ```
 
 Verified signals (evidence-based):
-- Public Core: `VERSION = "2.2.19+pro"` on repository main (product constant in version.py). Version sources aligned (version.py + pyproject.toml + README badge). Production Decision Layer fields present and schema-validated, including recommended_action on all paths; schema requires the field. Additive evidence_summary field for independence-penalty auditability. Pure-Python report validator present. Zero-dependency MIT package. README version badge and text aligned. AGENTS.md review footer refreshed. from_json preserves optional created_at and record_id for replayable trails; stricter ISO 8601 validation for created_at. CLI: `--demo` flag; positional file path works; `--validate` covers demo and JSON paths. Fingerprint type-guard regression present. Coverage gate ≥85% enforced in CI (actual 99%). 43 tests passed on independent local verification 2026-12-14 (pytest, Python 3.10). mypy --strict clean. CI green on main.
+- Public Core: `VERSION = "2.2.19+pro"` on repository main (product constant in version.py). Version sources aligned (version.py + pyproject.toml + README badge). Production Decision Layer fields present and schema-validated, including recommended_action on all paths; schema requires the field. Additive evidence_summary field for independence-penalty auditability. Pure-Python report validator present. Zero-dependency MIT package. README version badge and text aligned. AGENTS.md review footer refreshed. from_json preserves optional created_at and record_id for replayable trails; stricter ISO 8601 validation for created_at. CLI: `--demo` flag; positional file path works; `--validate` covers demo and JSON paths. Fingerprint type-guard regression present. Coverage gate ≥85% enforced in CI (actual 99%). 43 tests passed on independent local verification 2026-12-16 (pytest, Python 3.10). mypy --strict clean. CI green on main.
 - AGENTS.md present with long-horizon section and current review footer across HQ, Core-Pro, and public-signals.
 - Private engines: versions aligned per FathiMind handbook (Helix v1.2, Cognition v4.2.257, Aether v1.3, Evolution v1.44). Local suites verified in prior cycles. GitHub Actions on private repos may be affected by account billing limits; local verification does not replace CI.
 - Decision traces remain private; only redacted status is published here.

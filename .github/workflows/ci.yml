@@ -30,7 +30,7 @@ jobs:
 
       - name: Check STATUS and README version alignment
         run: |
-          CURRENT="2.2.18+pro"
+          CURRENT="2.2.19+pro"
           if ! grep -q "$CURRENT" STATUS.md; then
             echo "ERROR: STATUS.md missing current Core Pro version $CURRENT"
             exit 1
