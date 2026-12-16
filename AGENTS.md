@@ -345,4 +345,4 @@ stability → security → functional correctness → performance → quality �
 Raise the project each cycle without sacrificing what already works, and without trading stability for volume of change.
 
 ---
-*Last reviewed and confirmed: 2026-12-16 04:22 +04. Cycle: full remote inspection of FathiMind HQ and public Core Pro. AGENTS.md constitution verified present and synchronized on main. No P0/P1 issues. Public Core Pro remains at v2.2.19+pro with aligned version sources. CI green on main. File confirmed saved on main.*
+*Last reviewed and confirmed: 2026-12-16 10:20 +04. Cycle: public-signals version alignment fix (CI + README + STATUS → 2.2.19+pro). Local verification: Core Pro 43/43 tests, 99% coverage. CI gate now matches STATUS and README. No remaining P0/P1 on this surface.*
