@@ -345,4 +345,4 @@ stability → security → functional correctness → performance → quality �
 Raise the project each cycle without sacrificing what already works, and without trading stability for volume of change.
 
 ---
-*Last reviewed and confirmed: 2026-12-16 10:20 +04. Cycle: public-signals version alignment fix (CI + README + STATUS → 2.2.19+pro). Local verification: Core Pro 43/43 tests, 99% coverage. CI gate now matches STATUS and README. No remaining P0/P1 on this surface.*
+*Last reviewed and confirmed: 2026-12-17 09:20 +04. Cycle: public-signals STATUS aligned to verified 2.2.22+pro (46/46 tests, 99% coverage, prior_belief Beta seed fix). AGENTS.md constitution present and synchronized across primary public repos. No P0/P1. Stability preserved. File confirmed saved on main.*
