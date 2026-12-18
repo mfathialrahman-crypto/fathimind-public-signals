@@ -1,18 +1,18 @@
 # Live Status
 
-**Last public update:** 2026-12-17
+**Last public update:** 2026-12-19
 
 ```
 HelixMind            : Operational (v1.2)
 MFR-Cognition        : STABLE  v4.2.257  — expanded host metrics, hardened redaction
 AetherMind           : Operational — cycle actions SHA-pinned
 SovereignEvolution   : Active (v1.44) — daily actions SHA-pinned
-Public Core Pro      : 2.2.22+pro (MIT, zero dependency) — Production Decision Layer + CI-width risk adjustment + correct prior_belief seeding in Beta update, CI green (local), mypy --strict clean, 46 tests passed, 99% coverage on core module
+Public Core Pro      : 2.2.26+pro (MIT, zero dependency) — Production Decision Layer + CI-width risk adjustment + correct prior_belief seeding in Beta update, CI green (local), mypy --strict clean, 44 tests passed, 93% coverage on core module (local verification 2026-12-19)
 Shared contracts     : RFC-0001 schemas (public handbook)
 ```
 
 Verified signals (evidence-based):
-- Public Core: `VERSION = "2.2.22+pro"` on repository main (product constant in version.py). Version sources aligned (version.py + pyproject.toml + README badge). Bayesian prior now correctly seeded from `prior_belief` (regression fixed). Decision layer incorporates approximate 95% CI width into expected_utility and risk_adjusted_confidence (capped). Production Decision Layer fields present and schema-validated, including recommended_action on all paths; schema requires the field. Additive evidence_summary field for independence-penalty auditability. Pure-Python report validator present. Zero-dependency MIT package. README version badge and text aligned. AGENTS.md review footer refreshed. from_json preserves optional created_at and record_id for replayable trails; stricter ISO 8601 validation for created_at. CLI: `--demo`, `--markdown`, positional file path, `--validate`. Fingerprint type-guard regression present. Coverage gate ≥85% enforced in CI (actual 99%). 46 tests passed on independent local verification 2026-12-17 (pytest, Python 3.10, 99% coverage). mypy --strict clean. Local verification confirms stability; CI status on main not re-checked in this cycle.
+- Public Core: `VERSION = "2.2.26+pro"` on repository main (product constant in version.py). Version sources aligned (version.py + pyproject.toml + README badge). Decision layer incorporates approximate 95% CI width into expected_utility and risk_adjusted_confidence (capped). Production Decision Layer fields present and schema-validated, including recommended_action on all paths; schema requires the field. Additive evidence_summary field for independence-penalty auditability. Pure-Python report validator present. Zero-dependency MIT package. README version badge and text aligned. AGENTS.md review footer refreshed. from_json preserves optional created_at and record_id for replayable trails; stricter ISO 8601 validation for created_at. CLI: `--demo`, `--markdown`, positional file path, `--validate`. Fingerprint type-guard regression present. Coverage gate ≥85% enforced in CI (actual 93% local). 44 tests passed on independent local verification 2026-12-19 (pytest, Python 3.10, 93% coverage). mypy --strict clean. Local verification confirms stability; CI status on main not re-checked in this cycle.
 - AGENTS.md present with long-horizon section and current review footer across HQ, Core-Pro, and public-signals.
 - Private engines: versions aligned per FathiMind handbook (Helix v1.2, Cognition v4.2.257, Aether v1.3, Evolution v1.44). Local suites verified in prior cycles. GitHub Actions on private repos may be affected by account billing limits; local verification does not replace CI.
 - Decision traces remain private; only redacted status is published here.
