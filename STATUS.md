@@ -1,26 +1,26 @@
 # Live Status
 
-**Last public update:** 2026-12-19
+**Last public update:** 2026-12-20
 
 ```
 HelixMind            : Operational (v1.2)
 MFR-Cognition        : STABLE  v4.2.257  — expanded host metrics, hardened redaction
 AetherMind           : Operational — cycle actions SHA-pinned
 SovereignEvolution   : Active (v1.44) — daily actions SHA-pinned
-Public Core Pro      : 2.2.26+pro (MIT, zero dependency) — Production Decision Layer + CI-width risk adjustment + correct prior_belief seeding in Beta update, CI green (local), mypy --strict clean, 44 tests passed, 93% coverage on core module (local verification 2026-12-19)
+Public Core Pro      : 2.2.27+pro (MIT, zero dependency) — Production Decision Layer + CI-width risk adjustment + correct prior_belief seeding, 52 tests passed, 99% coverage, mypy --strict clean; GitHub Actions test/demo matrix and type-check passed on main commit 0bd918a
 Shared contracts     : RFC-0001 schemas (public handbook)
 ```
 
 Verified signals (evidence-based):
-- Public Core: `VERSION = "2.2.26+pro"` on repository main (product constant in version.py). Version sources aligned (version.py + pyproject.toml + README badge). Decision layer incorporates approximate 95% CI width into expected_utility and risk_adjusted_confidence (capped). Production Decision Layer fields present and schema-validated, including recommended_action on all paths; schema requires the field. Additive evidence_summary field for independence-penalty auditability. Pure-Python report validator present. Zero-dependency MIT package. README version badge and text aligned. AGENTS.md review footer refreshed. from_json preserves optional created_at and record_id for replayable trails; stricter ISO 8601 validation for created_at. CLI: `--demo`, `--markdown`, positional file path, `--validate`. Fingerprint type-guard regression present. Coverage gate ≥85% enforced in CI (actual 93% local). 44 tests passed on independent local verification 2026-12-19 (pytest, Python 3.10, 93% coverage). mypy --strict clean. Local verification confirms stability; CI status on main not re-checked in this cycle.
-- AGENTS.md present with long-horizon section and current review footer across HQ, Core-Pro, and public-signals.
-- Private engines: versions aligned per FathiMind handbook (Helix v1.2, Cognition v4.2.257, Aether v1.3, Evolution v1.44). Local suites verified in prior cycles. GitHub Actions on private repos may be affected by account billing limits; local verification does not replace CI.
+- Public Core: `VERSION = "2.2.27+pro"` on repository main (product constant in version.py); pyproject.toml and README version references align. Decision layer incorporates approximate 95% CI width into expected_utility and risk_adjusted_confidence. Production Decision Layer fields and evidence_summary are present; pure-Python report validator and CLI (`--demo`, `--markdown`, positional file path, `--validate`) are present. On 2026-12-20, Actions run [50595985884](https://github.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/actions/runs/50595985884) passed the Python 3.10–3.13 test/demo matrix, strict mypy on Python 3.12, and version consistency on main commit `0bd918a0dafa20e47e4810af719fd62433a3a1a0`. The repository's latest commit message records 52/52 tests and 99% coverage; this status does not claim a new independent local run in this cycle.
+- AGENTS.md present with long-horizon engineering constitution and current review footer across HQ, Core-Pro, and public-signals.
+- Private engines: versions aligned per FathiMind handbook (Helix v1.2, Cognition v4.2.257, Aether v1.3, Evolution v1.44). These private components were not independently inspected in this cycle. Local verification does not replace CI.
 - Decision traces remain private; only redacted status is published here.
 
 Not claimed here:
 - Numeric HelixMind score (e.g. 100/100).
 - Exact wall-clock proof of every scheduled job outside observed Actions runs.
-- Unverified CI green status for private-repo workflows under billing constraints.
+- Unverified CI green status for private-repo workflows.
 - Performance claims beyond what tests and CI demonstrate.
 
 No secrets, tokens, hostnames, or private state files are published in this repository.
