@@ -35,8 +35,8 @@ jobs:
           set -euo pipefail
           VERSION_URL="https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/${CORE_VERSION_SHA}/version.py"
           SOURCE="$(curl --fail --silent --show-error --location "$VERSION_URL")"
-          CURRENT="$(printf '%s\\n' "$SOURCE" | sed -nE 's/^VERSION = "([^"]+)"$/\\1/p')"
-          COUNT="$(printf '%s\\n' "$CURRENT" | awk 'NF { count++ } END { print count+0 }')"
+          CURRENT="$(printf '%s\n' "$SOURCE" | sed -nE 's/^VERSION = "([^"]+)"$/\1/p')"
+          COUNT="$(printf '%s\n' "$CURRENT" | awk 'NF { count++ } END { print count+0 }')"
           if [ "$COUNT" -ne 1 ] || [ -z "$CURRENT" ]; then
             echo "ERROR: canonical Core Pro version could not be fetched or parsed."
             exit 1
