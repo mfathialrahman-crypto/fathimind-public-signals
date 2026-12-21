@@ -28,15 +28,25 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS and README version alignment
+      - name: Check STATUS and README against canonical Core Pro version
+        env:
+          CORE_VERSION_SHA: "7f2f7e76ca78e228f0c4c06b9f0fe30aa2b1a90f"
         run: |
-          CURRENT="2.2.19+pro"
-          if ! grep -q "$CURRENT" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version $CURRENT"
+          set -euo pipefail
+          VERSION_URL="https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/${CORE_VERSION_SHA}/version.py"
+          SOURCE="$(curl --fail --silent --show-error --location "$VERSION_URL")"
+          CURRENT="$(printf '%s\\n' "$SOURCE" | sed -nE 's/^VERSION = "([^"]+)"$/\\1/p')"
+          COUNT="$(printf '%s\\n' "$CURRENT" | awk 'NF { count++ } END { print count+0 }')"
+          if [ "$COUNT" -ne 1 ] || [ -z "$CURRENT" ]; then
+            echo "ERROR: canonical Core Pro version could not be fetched or parsed."
             exit 1
           fi
-          if ! grep -q "$CURRENT" README.md; then
-            echo "ERROR: README.md missing current Core Pro version $CURRENT"
+          grep -Fq -- "$CURRENT" STATUS.md || {
+            echo "ERROR: STATUS.md missing canonical Core Pro version $CURRENT"
             exit 1
-          fi
-          echo "STATUS and README version references OK ($CURRENT)."
+          }
+          grep -Fq -- "$CURRENT" README.md || {
+            echo "ERROR: README.md missing canonical Core Pro version $CURRENT"
+            exit 1
+          }
+          echo "STATUS and README align with Core Pro $CURRENT at 7f2f7e76ca78e228f0c4c06b9f0fe30aa2b1a90f."
