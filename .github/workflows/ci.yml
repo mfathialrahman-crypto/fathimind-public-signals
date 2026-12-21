@@ -28,25 +28,23 @@ jobs:
           test -f LICENSE || exit 1
           echo "All required files present."
 
-      - name: Check STATUS and README against canonical Core Pro version
-        env:
-          CORE_VERSION_SHA: "7f2f7e76ca78e228f0c4c06b9f0fe30aa2b1a90f"
+      - name: Check STATUS and README against canonical Core Pro main
         run: |
           set -euo pipefail
-          VERSION_URL="https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/${CORE_VERSION_SHA}/version.py"
-          SOURCE="$(curl --fail --silent --show-error --location "$VERSION_URL")"
-          CURRENT="$(printf '%s\n' "$SOURCE" | sed -nE 's/^VERSION = "([^"]+)"$/\1/p')"
+          VERSION_URL="https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/version.py"
+          SOURCE="$(curl --fail --silent --show-error --location --connect-timeout 10 --max-time 20 --retry 2 --retry-delay 1 "$VERSION_URL")"
+          CURRENT="$(printf '%s\n' "$SOURCE" | sed -nE 's/^VERSION = "([0-9]+\.[0-9]+\.[0-9]+[+]pro)"$/\1/p')"
           COUNT="$(printf '%s\n' "$CURRENT" | awk 'NF { count++ } END { print count+0 }')"
           if [ "$COUNT" -ne 1 ] || [ -z "$CURRENT" ]; then
-            echo "ERROR: canonical Core Pro version could not be fetched or parsed."
+            echo "ERROR: canonical Core Pro main version could not be fetched or parsed exactly once."
             exit 1
           fi
           grep -Fq -- "$CURRENT" STATUS.md || {
-            echo "ERROR: STATUS.md missing canonical Core Pro version $CURRENT"
+            echo "ERROR: STATUS.md missing canonical Core Pro main version $CURRENT"
             exit 1
           }
           grep -Fq -- "$CURRENT" README.md || {
-            echo "ERROR: README.md missing canonical Core Pro version $CURRENT"
+            echo "ERROR: README.md missing canonical Core Pro main version $CURRENT"
             exit 1
           }
-          echo "STATUS and README align with Core Pro $CURRENT at 7f2f7e76ca78e228f0c4c06b9f0fe30aa2b1a90f."
+          echo "STATUS and README align with current Core Pro main version $CURRENT."
