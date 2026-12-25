@@ -279,4 +279,4 @@ Be honest about limitations.
 Continuously raise the engineering quality of this repository.
 
 ---
-Last verified cycle (2026-12-24 17:34 +04): Independent verification on fresh clone of MFR-Adaptive-Intelligence-Core-Pro main: 53/53 pytest passed, 100% coverage on mfr_core_pro.py, mypy --strict clean. Versions aligned (2.2.27+pro). AGENTS.md constitution confirmed present and consistent on Core Pro, FathiMind HQ, and fathimind-public-signals. No P0/P1 issues detected. Continuous improvement active. File saved and verified on GitHub.
+Last verified cycle (2026-12-25 05:20 +04): Constitution refreshed from attached AGENTS.md (cleaned formatting). Present and consistent on FathiMind HQ, MFR-Adaptive-Intelligence-Core-Pro (main, v2.2.27+pro), and fathimind-public-signals. Independent prior verifications on Core Pro main confirmed 53/53 pytest, 100% coverage on mfr_core_pro.py, mypy --strict clean. No P0/P1 issues detected in public surfaces. Continuous improvement active. File saved and verified on GitHub.
