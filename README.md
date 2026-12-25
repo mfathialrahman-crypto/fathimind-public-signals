@@ -11,7 +11,7 @@ This repository exists so the outside world can see that the system is alive, he
 
 ---
 
-## Current Snapshot (2026-12-20)
+## Current Snapshot (2026-12-25)
 
 | Signal | Value |
 |--------|-------|
@@ -19,7 +19,7 @@ This repository exists so the outside world can see that the system is alive, he
 | **MFR-Cognition Status** | STABLE (v4.2.257) — expanded host metrics, hardened redaction |
 | **Typical Confidence** | ≥ 0.85 |
 | **SovereignEvolution** | Active · v1.44 · daily actions SHA-pinned |
-| **Public Core Pro** | v2.2.27+pro · zero-dependency MIT · 52 tests passed · 99% coverage · mypy --strict clean · Production Decision Layer + CI-width risk adjustment + correct prior_belief seeding · pure-Python report validator · evidence_summary · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation |
+| **Public Core Pro** | v2.2.27+pro · zero-dependency MIT · 53 tests passed · 100% coverage · mypy --strict clean · Production Decision Layer + CI-width risk adjustment + correct prior_belief seeding · pure-Python report validator · evidence_summary · AGENTS.md present · CLI --demo + positional file + --validate · stricter created_at ISO validation · independent verification 2026-12-25 14:14 +04 (benchmark 1000 analyses ~32 ms) |
 
 ---
 
