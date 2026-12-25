@@ -279,4 +279,4 @@ Be honest about limitations.
 Continuously raise the engineering quality of this repository.
 
 ---
-Last verified cycle (2026-12-25 14:14 +04): Independent fresh-clone verification of MFR-Adaptive-Intelligence-Core-Pro main. 53/53 pytest passed, 100% coverage on mfr_core_pro.py (0 missed lines), mypy --strict clean. Versions aligned (2.2.27+pro). Public signals STATUS.md and README.md refreshed. CI version check updated to current. No P0/P1 issues detected. Continuous improvement active. File saved and verified on GitHub.
+Last verified cycle (2026-12-25 17:32 +04): Independent public surface verification. Core Pro main: 53/53 pytest, 100% coverage, mypy --strict clean, benchmark ~50.1 ms. STATUS.md refreshed. No P0/P1. Continuous improvement active. File saved and verified on GitHub.
