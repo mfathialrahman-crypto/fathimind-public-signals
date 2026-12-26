@@ -19,24 +19,21 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check required files
-        run: |
-          echo "Validating public signals surface..."
-          test -f README.md || exit 1
-          test -f STATUS.md || exit 1
-          test -f AGENTS.md || exit 1
-          test -f LICENSE || exit 1
-          echo "All required files present."
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
 
-      - name: Check STATUS and README version alignment
+      - name: Checker tests
+        run: pip install pytest==9.2.0 && python -m pytest tests -q --tb=short
+
+      - name: Align snapshot with Core Pro main
         run: |
-          CURRENT="2.2.27+pro"
-          if ! grep -q "$CURRENT" STATUS.md; then
-            echo "ERROR: STATUS.md missing current Core Pro version $CURRENT"
-            exit 1
-          fi
-          if ! grep -q "$CURRENT" README.md; then
-            echo "ERROR: README.md missing current Core Pro version $CURRENT"
-            exit 1
-          fi
-          echo "STATUS and README version references OK ($CURRENT)."
+          curl -fsSL --retry 3 -o /tmp/core_version.py \
+            https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/version.py
+          curl -fsSL --retry 3 -o /tmp/core_ci.yml \
+            https://raw.githubusercontent.com/mfathialrahman-crypto/MFR-Adaptive-Intelligence-Core-Pro/main/.github/workflows/run-demo.yml
+          python scripts/check_public_signals.py \
+            --root . \
+            --version-py /tmp/core_version.py \
+            --core-workflow /tmp/core_ci.yml
