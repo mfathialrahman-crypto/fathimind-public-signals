@@ -279,4 +279,4 @@ Be honest about limitations.
 Continuously raise the engineering quality of this repository.
 
 ---
-Last verified cycle (2026-12-27 10:17 +04): Independent verification on main. Core Pro: 54/54 pytest, mypy --strict clean. Handbook aligned. Constitution re-stamped and saved. No P0/P1. Continuous improvement active.
+Last verified cycle (2026-12-27 13:18 +04): Independent verification of public signals surface. Core Pro version aligned (2.2.27+pro). Constitution re-stamped and saved. No P0/P1. Continuous improvement active.
