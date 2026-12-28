@@ -302,4 +302,4 @@ stability → security → functional correctness → performance → quality �
 Raise the project each cycle without sacrificing what already works, and without trading stability for volume of change.
 
 ---
-Last verified cycle (2026-12-28 15:22 +04): Independent sandbox verification of public Core Pro (54 tests, 100% coverage) and handbook (4 tests). Constitution consistent on public surface. No P0/P1 issues. Continuous improvement active.
+Last verified cycle (2026-12-28 16:26 +04): Public surface verified. FathiMind handbook gained side-effect ledger reference (PR #21). Constitution consistent. Continuous improvement active.
