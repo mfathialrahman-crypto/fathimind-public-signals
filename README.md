@@ -18,7 +18,7 @@ This repository exists so the outside world can read versions and links without 
 | **HelixMind** | Handbook echo only: v1.2. Not measured in this repository. |
 | **MFR-Cognition** | Handbook echo only: v4.2.257. Not measured in this repository. |
 | **SovereignEvolution** | Handbook echo only: v1.44. Not measured in this repository. |
-| **Public Core Pro** | `2.2.27+pro`, checked against core `version.py` on every CI run. The coverage claim is core's `--cov-fail-under=100` gate, which CI also fetches. |
+| **Public Core Pro** | `2.2.28+pro`, checked against core `version.py` on every CI run. The coverage claim is core's `--cov-fail-under=100` gate, which CI also fetches. |
 
 ---
 

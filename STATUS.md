@@ -7,7 +7,7 @@ HelixMind            : handbook echo v1.2 (not measured here)
 MFR-Cognition        : handbook echo v4.2.257 (not measured here)
 AetherMind           : handbook echo; pin check lives in that repository
 SovereignEvolution   : handbook echo v1.44 (not measured here)
-Public Core Pro      : 2.2.27+pro
+Public Core Pro      : 2.2.28+pro
 Shared contracts     : RFC-0001 schemas in the handbook repository
 ```
 
