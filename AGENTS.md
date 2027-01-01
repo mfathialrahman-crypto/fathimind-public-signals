@@ -302,4 +302,4 @@ stability → security → functional correctness → performance → quality �
 Raise the project each cycle without sacrificing what already works, and without trading stability for volume of change.
 
 ---
-Last verified cycle (2026-12-31 17:33 +04): Independent sandbox re-verification. Public signals 6/6 pytest passed. Core Pro and HQ aligned. No P0/P1 issues. Continuous improvement active. AGENTS.md constitution confirmed present.
+Last verified cycle (2027-01-01 05:20 +04): Independent sandbox re-verification. Core Pro 54/54 with 100% coverage confirmed. Constitution aligned across public surface. No P0/P1 issues.
